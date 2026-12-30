@@ -10,6 +10,7 @@
 <div class="notification is-danger is-light" role="alert">{{ error }}</div>
 {% endif %}
 <form method="post" action="{{ action }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <div class="field">
     <label class="label" for="title">Titel</label>
     <div class="control">

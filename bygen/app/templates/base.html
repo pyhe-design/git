@@ -15,9 +15,22 @@
         <a class="navbar-item has-text-weight-bold" href="/">{{ site_title }}</a>
       </div>
       <div class="navbar-end">
+        {% if viewer %}
         <div class="navbar-item">
-          <a class="button is-light" href="/pages/new">Ny side</a>
+          <div class="buttons">
+            <a class="button is-light" href="/pages/new">Ny side</a>
+            <form method="post" action="/logout">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button class="button is-primary is-inverted is-outlined" type="submit"
+                      title="Logget ind som {{ viewer.username }}">Log ud</button>
+            </form>
+          </div>
         </div>
+        {% else %}
+        <div class="navbar-item">
+          <a class="button is-light" href="/login">Log ind</a>
+        </div>
+        {% endif %}
       </div>
     </div>
   </nav>

@@ -14,7 +14,7 @@
 </div>
 {% else %}
 <div class="notification is-info is-light">
-  Ingen sider endnu. <a href="/pages/new">Opret den første</a>.
+  Ingen sider endnu.{% if viewer %} <a href="/pages/new">Opret den første</a>.{% endif %}
 </div>
 {% endif %}
 {% endblock %}
